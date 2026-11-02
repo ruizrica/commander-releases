@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Commander changelog</title>
+<meta name="description" content="What changed in each Commander release.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@600&amp;display=swap">
+<style>
+:root{--mono:'IBM Plex Mono','SF Mono',Menlo,Consolas,'Liberation Mono',monospace;--sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0a0a0a}
+body{color:#ecf0f1;font:13px/1.6 var(--mono);-webkit-text-size-adjust:100%}
+a{color:#3498db;text-decoration:none}a:hover{color:#5dade2;text-decoration:underline}
+.page{max-width:960px;margin:0 auto;padding:48px 56px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid #252525}
+.brand{display:flex;align-items:center;gap:16px}
+.brand img{height:28px;width:auto;display:block}
+.muted,.date{color:#7f8c8d}
+.ok{color:#2ecc71}
+.release{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:32px;padding-top:28px}
+.release:first-of-type{padding-top:32px}
+.meta{display:flex;flex-direction:column;gap:2px;padding-top:2px}
+.version{margin:0;font:600 13px/1.6 var(--mono);color:#bdc3c7}
+.version.newest{color:#2ecc71}
+.release-link{margin-top:6px;font-size:12px}
+.body{min-width:0;padding-bottom:28px;border-bottom:1px dashed #252525}
+.release:last-of-type .body{border-bottom:0}
+.headline{margin:0 0 8px;font:600 18px/1.4 var(--sans)}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+li{white-space:pre-wrap;overflow-wrap:anywhere}
+li.gap{margin-top:6px}
+code{font-family:var(--mono);color:#ecf0f1;background:#1a1a1a;border:1px solid #252525;border-radius:4px;padding:0 4px}
+footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;border-top:1px solid #252525}
+@media (max-width:640px){
+  .page{padding:24px 16px}
+  .release{grid-template-columns:minmax(0,1fr);row-gap:8px}
+  .meta{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:12px}
+  .release-link{margin-top:0}
+}
+</style>
+</head>
+<body>
+<main class="page">
+<header>
+  <div class="brand">
+    <img src="commander-logo.png" alt="Commander" width="188" height="28">
+    <span class="muted">changelog</span>
+  </div>
+  <span class="muted">$ cmd --version <span class="ok">3.0.23</span></span>
+</header>
+<section class="release" id="v3.0.23">
+  <div class="meta">
+    <h2 class="version newest">v3.0.23</h2>
+    <span class="date">2026-11-01</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.0.23">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#f1c40f">~ improved</span>  The left-panel button in the pane header matches the other pane tools.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.0.22">
+  <div class="meta">
+    <h2 class="version">v3.0.22</h2>
+    <span class="date">2026-11-01</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.0.22">release ›</a>
+  </div>
+  <div class="body">
+    <p class="headline">Agents can ask, and Commander tells you when they wait.</p>
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Attention cards: a pane that waits for permission shows Allow, Deny and Skip in the pane.</li>
+      <li><span style="color:#3498db">+ new</span>  Tasks | Attention in the left rail lists every pane that waits for you.</li>
+      <li><span style="color:#3498db">+ new</span>  Notifications when an agent needs you, and a Notifications step in onboarding.</li>
+      <li><span style="color:#3498db">+ new</span>  Compact question prompt for <code>cmd ask-user</code>: pick with 1-9, send with Enter.</li>
+      <li><span style="color:#3498db">+ new</span>  Save-memory menu: preview, edit or reset the prompt the save button sends.</li>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd peers</code>, <code>cmd worktree</code>, <code>cmd watch</code>, <code>cmd notify</code>, <code>cmd record</code>, with MCP twins.</li>
+      <li><span style="color:#3498db">+ new</span>  The pane browser splits the pane with its terminal by default.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  Pane tools and name share one pill at the top right; <code>&lt;</code> gets you back to the terminal.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  The sidebar toggle shows the cmd icon. The file editor wraps long lines.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  No false &quot;blocked&quot; from typed shell text; agents behind tmux or a wrapper still read blocked.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Allow answers only a one-time yes, never a permanent grant.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  The secret redactor stays fast on huge lines and catches more token formats.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.0.21">
+  <div class="meta">
+    <h2 class="version">v3.0.21</h2>
+    <span class="date">2026-11-01</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.0.21">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Copy a pane&#39;s full address from the pane menu, or with <code>cmd terminal address</code>.</li>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd view close</code> and a read-only <code>cmd window list</code>.</li>
+      <li><span style="color:#3498db">+ new</span>  Terminal and pane-view commands accept a pane name and refuse an unknown handle.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  The startup prompt reaches every agent that runs its own CLI, and checks the exact typed line.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  A pane browser hides under onboarding, search and modals, and opens its page when its view loads late.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  A pane stream ends cleanly when its session is gone.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Clear errors for note cards, whiteboards and screen captures.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.0.20">
+  <div class="meta">
+    <h2 class="version">v3.0.20</h2>
+    <span class="date">2026-11-01</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.0.20">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Updates install as the real Commander app again; 3.0.19 shipped with a development app id.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Each team role gets its prompt from a private file, so a shell alias cannot change it.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  The pane browser leaves no orphan web view behind, also after a locked screen.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.0.19">
+  <div class="meta">
+    <h2 class="version">v3.0.19</h2>
+    <span class="date">2026-11-01</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.0.19">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Teams: run a team from a pane. Commander arranges the tab, your pane leads, and each role starts its agent with its model and prompt. Also <code>cmd team</code>.</li>
+      <li><span style="color:#3498db">+ new</span>  Settings &gt; Teams edits the role prompts for all teams or for one team.</li>
+      <li><span style="color:#3498db">+ new</span>  Tab layouts: arrange a whole tab as an orchestrator layout or a plain grid, from the Layouts menu or <code>cmd terminal arrange</code>.</li>
+      <li><span style="color:#3498db">+ new</span>  Open a note or a whiteboard in a pane with <code>cmd view open note|whiteboard</code>.</li>
+      <li><span style="color:#3498db">+ new</span>  A text size control for the board tab and its task detail, with auto fit.</li>
+      <li><span style="color:#3498db">+ new</span>  Onboarding adds <code>~/.local/bin</code> to your PATH when you click it, so <code>cmd</code> works in a new shell.</li>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd --help</code> and <code>cmd terminal --help</code> print usage for every command and verb.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  Terminal panes resize freely, and the window grows to fit its panes.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Faster <code>cmd</code> startup and faster pane placement.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Narrow panes shorten the pane name and keep the role tag.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  <code>cmd mailbox send</code> shows the pane names of the sender and the recipient.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Commander ships its own Node and finds <code>cmd</code> on a clean Mac, so agent commands start with no setup.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Run team skips an agent whose CLI is not installed.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Closed terminals no longer leak pty file descriptors.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Pane states read right: an agent in the foreground reads as an agent, a shell at its prompt as a bare shell.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  The context menu scrolls when it is taller than the window.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Board drag and lane heights hold when the board is zoomed.</li>
+    </ul>
+  </div>
+</section>
+<footer>
+  <a href="https://github.com/ruizrica/commander-releases/releases">all releases ›</a>
+</footer>
+</main>
+</body>
+</html>
