@@ -50,11 +50,31 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.1.42</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.1.43</span></span>
 </header>
+<section class="release" id="v3.1.43">
+  <div class="meta">
+    <h2 class="version newest">v3.1.43</h2>
+    <span class="date">2026-11-29</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.43">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Added <code>--unread</code> filtering on <code>cmd mailbox inbox</code> and <code>--mine</code> / <code>--for self</code> filtering on <code>cmd attention</code>.</li>
+      <li><span style="color:#3498db">+ new</span>  Added automatic live-pane self-reconciliation (<code>resolveLiveSelfPane</code>) so agents running behind persistent daemons (such as Codex <code>app-server-daemon</code>) do not stamp stale pane IDs onto mailbox sends, inbox reads, file claims, or attention queries.</li>
+      <li><span style="color:#3498db">+ new</span>  Documented <code>--tab</code>, <code>--project</code>, <code>--team</code>, <code>--when-idle</code>, and <code>--no-envelope</code> broadcast flags in <code>cmd terminal send --help</code>, exposed full subcommand usage on <code>cmd mailbox --help</code> and <code>cmd mailbox send --help</code>, and added <code>appVersion</code> / <code>versionMatches</code> staleness checks to <code>cmd service status</code>.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Fixed Factory Droid runtime detection (<code>FACTORY_SESSION_ID</code> / <code>DROID_PROTECTED_PID</code>) and session ID continuity across Pi (<code>PI_SESSION_ID</code> + <code>PI_MODEL</code>), Droid (<code>FACTORY_SESSION_ID</code>), and OpenCode (<code>OPENCODE_SESSION_ID</code>).</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Scoped plain <code>cmd mailbox inbox</code> inside Commander panes to the resolved live pane by default (keeping <code>--all</code> for global inspection), matching <code>--wait</code> and host pane-token scoping.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Fixed <code>cmd claim check &lt;path&gt;</code> missing active <code>cmd claim lock &lt;path&gt;</code> entries when the key includes <code>/</code> or exists on disk, and wired <code>claim release</code> and <code>task claim --takeover</code> to use reconciled pane ownership.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Fixed MCP coordination parity: <code>commander_mailbox</code> <code>inbox</code> now resolves pane labels (<code>pi-cli</code> -&gt; <code>term-N</code>), <code>commander_attention_list</code>/<code>wait</code> now support <code>inbound_mail</code> and <code>for</code>/<code>all</code>, and <code>commander_diff_comments</code> <code>add</code> now stamps MCP <code>clientInfo.name</code> and <code>parentCommentId</code>.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Improved <code>cmd terminal ask</code> reliability by stripping Pi horizontal-rule status bars, Droid <code>Hooks Stop</code> / mode bars, and Claude/Codex trailing timing lines, retrying transient <code>peer_busy</code> races, and showing blocker task titles in <code>task_blocked</code> errors.</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.1.42">
   <div class="meta">
-    <h2 class="version newest">v3.1.42</h2>
+    <h2 class="version">v3.1.42</h2>
     <span class="date">2026-11-29</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.42">release ›</a>
   </div>
