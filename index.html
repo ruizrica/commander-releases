@@ -50,11 +50,33 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.1.36</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.1.37</span></span>
 </header>
+<section class="release" id="v3.1.37">
+  <div class="meta">
+    <h2 class="version newest">v3.1.37</h2>
+    <span class="date">2026-11-28</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.37">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#f1c40f">~ improved</span>  Faster <code>cmd</code> CLI writes: replaced full-system <code>ps</code> scans in the peer-write guard and writer lock with lightweight PID slots, and added a POSIX <code>bin/cmd.sh</code> launcher that removes Node startup overhead.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Faster SQLite state persistence in WAL mode (<code>PRAGMA synchronous = NORMAL</code>, dirty-write skipping, and write-through read snapshot caching).</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Native in-process TypeScript <code>cmd hook turn-start</code> and <code>cmd hook turn-stop</code> execution without spawning Python or nested <code>cmd</code> subprocesses, eliminating multi-session lock stalls.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Smaller MCP context footprint: slimmed tool descriptions (~45% smaller <code>tools/list</code>), focused <code>--tools=core</code> profile (23 tools, ~68% smaller), and concise <code>resources/list</code> (~87% smaller while keeping all ADR URIs readable).</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Bounded defaults (<code>--limit 200</code>, <code>--depth</code>, <code>--all</code>) for <code>cmd tree</code> on large boards, and full child resolution in <code>cmd context</code>.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Compiled <code>bin/cmd hook</code> now runs cleanly outside the <code>commander-v2</code> repository without requiring <code>scripts/hooks/cmd-turn-task.py</code> on disk.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  <code>callHostRpc</code> now retries Bun <code>ConnectionRefused</code> errors during host restarts.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  <code>cmd doctor --json</code> and <code>cmd housekeep --doctor --json</code> no longer write diagnostic logs to stderr or create <code>.commander/logs</code> inside the current working directory.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  <code>cmd skill show &lt;name&gt; --json</code>, top-level <code>cmd add</code> peer-write guard enforcement (<code>code: &quot;declined&quot;</code>), and the <code>mission_brief_required</code> JSON error envelope (<code>ok: false</code>, <code>code</code>, <code>message</code>).</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Eliminated duplicate <code>onPage</code> emissions in the native browser view adapter and fixed a flaky timer race in cross-computer handoff tests.</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.1.36">
   <div class="meta">
-    <h2 class="version newest">v3.1.36</h2>
+    <h2 class="version">v3.1.36</h2>
     <span class="date">2026-11-28</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.36">release ›</a>
   </div>
