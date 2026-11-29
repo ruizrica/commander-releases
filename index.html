@@ -50,11 +50,27 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.1.44</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.1.45</span></span>
 </header>
+<section class="release" id="v3.1.45">
+  <div class="meta">
+    <h2 class="version newest">v3.1.45</h2>
+    <span class="date">2026-11-29</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.45">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Added <code>fleet.status</code> host RPC, <code>cmd fleet status &lt;run-id&gt; [--post-task]</code>, and <code>cmd fleet wait &lt;run-id&gt; [--until terminal|blocked|pr]</code> with rich cloud job status cards (phase, round, live activity, repo/branch, acceptance criteria progress, PR URL, cost/requests, reviewer findings, and branch push state).</li>
+      <li><span style="color:#3498db">+ new</span>  Added <code>cmd fleet takeover &lt;run-id&gt;</code> to hand off failed, stopped, or explicitly stopped cloud jobs to a local agent: resolves the matching local repo checkout, inherits any pushed <code>cloud-agent/&lt;jobId&gt;</code> branch into an isolated SSD worktree (<code>takeover/&lt;shortId&gt;</code>), writes a sanitized out-of-tree handoff brief (<code>~/.commander/takeovers/</code>), comments on the linked Commander task, and supports <code>--prepare-only</code>, <code>--pane &lt;handle&gt;</code>, or <code>--agent &lt;name&gt;</code>.</li>
+      <li><span style="color:#3498db">+ new</span>  Bundled the cross-agent <code>cloud-jobs</code> skill across <code>.agents/skills</code>, <code>.claude/skills</code>, and <code>cmd skill</code> so local agents share one canonical cloud job status and takeover protocol.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  Brought Pi&#39;s <code>commander_fleet</code> tool to full 8-action parity with MCP (<code>list</code>, <code>status</code>, <code>start</code>, <code>steer</code>, <code>logs</code>, <code>desktop</code>, <code>cancel</code>, <code>stop</code>), added <code>--repo</code>/<code>--task</code> filtering and finished-run counts on <code>cmd fleet list</code>, and surfaced run phases and clickable PR links in the desktop Fleet strip.</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.1.44">
   <div class="meta">
-    <h2 class="version newest">v3.1.44</h2>
+    <h2 class="version">v3.1.44</h2>
     <span class="date">2026-11-29</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.44">release ›</a>
   </div>
