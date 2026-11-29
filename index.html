@@ -50,11 +50,27 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.1.45</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.1.46</span></span>
 </header>
+<section class="release" id="v3.1.46">
+  <div class="meta">
+    <h2 class="version newest">v3.1.46</h2>
+    <span class="date">2026-11-29</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.46">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Added <code>cmd task done|close &lt;id...&gt;</code> and <code>cmd task cancel &lt;id...&gt;</code> for single-step task closure with optional <code>--note</code>/<code>--reason</code>, <code>--tip-commit</code> capture, claim-token cleanup, and self path-claim release.</li>
+      <li><span style="color:#3498db">+ new</span>  Added <code>cmd housekeep --sweep [--dry-run] [--yes]</code> to run one unified hygiene pass across expired leases, stale claims and <code>.token</code> files, ready-to-rollup initiative parents, already-merged <code>needs_review</code> tasks, orphaned <code>/tmp</code> or missing-directory <code>pending</code> tasks, and silent abandoned claims.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Fixed host lifecycle sweepers and <code>cmd housekeep --doctor</code> truncating boards past 50 tasks, normalized <code>in_progress</code> alongside <code>working</code> across leases, doctor checks, and session reconcile, and extended automatic initiative-root parent rollup and <code>completed_at</code> stamping to bulk updates and deletes.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Fixed <code>cmd fleet takeover</code> project lookup for array responses from <code>projects.list</code>, pane label application on split, and dispatch readiness polling before enqueueing, plus added <code>session_id</code> fallback lookup in the turn-prompt hook.</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.1.45">
   <div class="meta">
-    <h2 class="version newest">v3.1.45</h2>
+    <h2 class="version">v3.1.45</h2>
     <span class="date">2026-11-29</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.45">release ›</a>
   </div>
