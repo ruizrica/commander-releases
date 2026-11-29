@@ -50,11 +50,31 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.1.40</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.1.41</span></span>
 </header>
+<section class="release" id="v3.1.41">
+  <div class="meta">
+    <h2 class="version newest">v3.1.41</h2>
+    <span class="date">2026-11-29</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.41">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Added 8 MCP coordination tools (<code>commander_who</code>, <code>commander_whoami</code>, <code>commander_terminal_ask</code>, <code>commander_terminal_queue</code>, <code>commander_terminal_key</code>, <code>commander_task_context</code>, <code>commander_task_comment</code>, and <code>commander_housekeep</code>) along with the <code>--tools=coordinate</code> profile.</li>
+      <li><span style="color:#3498db">+ new</span>  Added dead-pane file claim detection and reaping in <code>cmd housekeep</code>, automatic dead-pane claim release on <code>cmd task claim --takeover</code>, initial pane readiness wait in <code>cmd window terminal</code>, and <code>cmd approval cancel</code> with delete cascade.</li>
+      <li><span style="color:#3498db">+ new</span>  Made <code>handoff send</code>/<code>receipt</code>, <code>diff</code>, <code>review-pack</code>, <code>who</code>/<code>whoami</code>, and file claim aliases linked-worktree aware, and added <code>--owner</code> and <code>claim lock --task</code> with automatic lock fallback in <code>claim check</code>.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Fixed <code>cmd context &lt;id&gt;</code> failing against the 10,000-task limit check.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Fixed non-pane file claims overwriting each other on generic <code>user@host</code> owners.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Fixed quiet foreground shell commands (<code>sleep</code>, builds, tests) dropping to <code>idle</code> early so <code>terminal send</code> and <code>--when-idle</code> wait until the command finishes.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Fixed task diffs to exclude <code>.commander/</code> metadata, fixed subtask label resolution and single-pass subtask validation, fixed <code>peers</code> window IDs, and made <code>cmd report delete</code> host-first.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Improved <code>terminal ask --until-marker</code> TUI reply extraction and suppressed the ASCII banner on <code>terminal read</code> and <code>terminal ask</code>.</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.1.40">
   <div class="meta">
-    <h2 class="version newest">v3.1.40</h2>
+    <h2 class="version">v3.1.40</h2>
     <span class="date">2026-11-29</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.40">release ›</a>
   </div>
