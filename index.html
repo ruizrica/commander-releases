@@ -50,11 +50,29 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.1.43</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.1.44</span></span>
 </header>
+<section class="release" id="v3.1.44">
+  <div class="meta">
+    <h2 class="version newest">v3.1.44</h2>
+    <span class="date">2026-11-29</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.44">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Added atomic <code>mailbox.consume</code> across host RPC, CLI (<code>cmd mailbox inbox --wait --consume</code>), and MCP so concurrent inbox waiters never double-claim the same message, and added <code>--for &lt;handle&gt;</code> as an alias for <code>--as</code> on <code>cmd mailbox inbox</code>.</li>
+      <li><span style="color:#3498db">+ new</span>  Added automatic version-aware upgrade for the background <code>cmd service</code> daemon (replacing stale/pre-versioned daemons without downgrading newer ones) and surfaced daemon version health in <code>cmd doctor</code>.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Completed live-pane self-reconciliation (<code>resolveLiveSelfPane</code>) across all remaining CLI commands (<code>peers list/read/digest/summary/insert</code>, <code>terminal list/address/send/create</code>, <code>task comment/renew/claim</code>) and MCP coordination tools (<code>peers</code>, <code>mailbox</code>, <code>claims</code>, <code>diff</code>, <code>terminal</code>, <code>send-safe</code>, <code>events</code>, <code>coordination</code>), keeping stale daemon <code>COMMANDER_TERM_SESSION</code> env vars from leaking into peer discovery or authorship.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Fixed <code>cmd terminal ask</code> and <code>cmd terminal read --after-text --until-marker</code> on OpenCode (<code>joinWrapped</code> row-collapse fallback) and Cursor Agent (<code>→</code> prompt/chrome stripping), so both TUIs return clean replies instead of empty strings or prompt chrome.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Fixed peer-handle resolution when multiple panes share a split label by matching exact <code>sessionId</code>/<code>targetId</code>/<code>name</code> before <code>label</code> and reporting both label and session ID on ambiguity.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Folded linked git worktrees into the primary repo vault in <code>cmd memory</code> even for unregistered repos, and clarified the empty-state hint in <code>cmd who</code> to point to <code>cmd peers list</code> and <code>cmd terminal list</code>.</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.1.43">
   <div class="meta">
-    <h2 class="version newest">v3.1.43</h2>
+    <h2 class="version">v3.1.43</h2>
     <span class="date">2026-11-29</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.43">release ›</a>
   </div>
