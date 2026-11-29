@@ -50,11 +50,31 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.1.41</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.1.42</span></span>
 </header>
+<section class="release" id="v3.1.42">
+  <div class="meta">
+    <h2 class="version newest">v3.1.42</h2>
+    <span class="date">2026-11-29</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.42">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Validated task dependency DAG (<code>cmd dep add</code>/<code>remove</code> rejecting self-loops, cycles, and missing tasks), added <code>cmd task list --ready</code> with <code>blockedBy</code>/<code>ready</code> metadata in <code>task list</code>/<code>tree</code>, and gated <code>cmd task claim</code> on open blockers unless <code>--force</code> is passed (CLI and MCP).</li>
+      <li><span style="color:#3498db">+ new</span>  Added bidirectional line-level review comments (<code>cmd diff comments add</code> &amp; <code>commander_diff_comments</code>), <code>cmd handoff list</code> (CLI and MCP) with durable <code>attempts[]</code> check retry history, <code>--when-idle</code> async handoffs, ad-hoc <code>--project</code>/<code>--tab</code> broadcast + sender/broadcast envelopes on <code>cmd terminal send</code>, and <code>--body-file</code>/<code>--body -</code> on <code>cmd mailbox send</code>.</li>
+      <li><span style="color:#3498db">+ new</span>  Added MCP coordination tools (<code>commander_dep</code>, <code>commander_diff_comments</code>, <code>commander_attention_dismiss</code>, <code>commander_peers_insert</code>), added <code>cancel</code> to <code>commander_approval</code>, expanded <code>--tools=coordinate</code> (52 tools), and propagated MCP <code>clientInfo</code> caller identity.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Eliminated host SQLite multi-handle WAL lock cancellation (<code>database disk image is malformed</code>) via a process-wide ref-counted shared SQLite connection pool.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Fixed MCP <code>commander_terminal_ask</code> <code>timeoutMs</code> TDZ crash and empty TUI replies (now reads rendered screen via <code>peers.read</code>), and added host-side pane-label resolution and sender attribution for <code>mailbox</code> across CLI and MCP.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Enabled default secret redaction on local <code>cmd terminal read</code> (<code>--raw</code> opt-out) with tighter underscore-prefix secret matching.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Fixed <code>attention</code> directionality (<code>kind: &quot;inbound_mail&quot;</code> + <code>--for &lt;pane|human|all&gt;</code>), retained admitted terminal alert cards across window focus changes, attributed <code>events.digest</code> project/window events, and fixed <code>cmd on</code> trigger predicates and TUI turn-completion matching.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Fixed <code>cmd team</code> occupied-tab hijacking (opens fresh tab inheriting repo <code>cwd</code> unless <code>--reuse-tab</code>), separated same-runtime peers in <code>cmd who</code>, omitted <code>unifiedDiff</code> on <code>cmd diff --stat --json</code>, moved raw handoff JSON out of <code>task_comments</code>, fixed same-second post-<code>baseCommit</code> handoff receipts, guarded dead-pane mailbox sends (<code>--allow-offline</code>), and fixed <code>project add --path</code>/backend reporting, <code>housekeep --doctor</code> claim totals, and <code>task watch --json</code> timeout output.</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.1.41">
   <div class="meta">
-    <h2 class="version newest">v3.1.41</h2>
+    <h2 class="version">v3.1.41</h2>
     <span class="date">2026-11-29</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.41">release ›</a>
   </div>
