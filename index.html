@@ -50,11 +50,647 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.0.23</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.1.36</span></span>
 </header>
+<section class="release" id="v3.1.36">
+  <div class="meta">
+    <h2 class="version newest">v3.1.36</h2>
+    <span class="date">2026-11-28</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.36">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd skill list</code>, <code>cmd skill show</code> and <code>cmd skill install</code> list, show and install the Commander skills for agents.</li>
+      <li><span style="color:#3498db">+ new</span>  The Commander MCP server gives the Commander guides and skills as MCP resources and prompts.</li>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd doctor</code> checks your Commander setup. <code>cmd hook turn-start</code> and <code>cmd hook turn-stop</code> run the turn hooks.</li>
+      <li><span style="color:#3498db">+ new</span>  The <code>commander_memory</code> and <code>commander_mailbox</code> MCP tools read and write memory and mail. They continue to work when the host is offline.</li>
+      <li><span style="color:#3498db">+ new</span>  <code>--tools=core|browser|panels|all</code> starts the MCP server with a smaller set of tools. The <code>zelda_*</code> tools show only when you turn them on.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  The agent prompt that <code>cmd</code> prints to stderr is compact and gives more detail in steps. <code>cmd guide --help</code> is faster.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  <code>commander_terminal_send</code> and <code>commander_handoff</code> are safer. They use bracketed paste, wait for the pane to settle before Enter, refuse a busy pane, and wait in chunks of 55 seconds or less.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  The <code>cmd</code> metadata, help and version output agree with each other.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  <code>cmd</code> parses flags more strictly, and a failed command with <code>--json</code> prints one JSON error envelope.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  The Fleet HTTP adapter and <code>cmd fleet</code> agree with the cloud-agent contract.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  MCP and CLI requests use separate identities, and each has its own Keychain allowlist.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  An untrusted repository can no longer run code through <code>libgraph</code> or its <code>.env</code> file.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  <code>cmd view eval</code> runs only on an approved origin, and the approval and view RPC methods that are for the UI refuse other callers.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  The delivery queue keeps the <code>agent_only</code> setting of a message after a restart, and panes use capability tokens.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  The <code>commander_computers</code> and <code>commander_terminal_team</code> MCP tools no longer return 403.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  <code>cmd</code> commands that wait have a time limit and no longer wait without end.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  The session and turn hooks are hardened against bad input.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.35">
+  <div class="meta">
+    <h2 class="version">v3.1.35</h2>
+    <span class="date">2026-11-26</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.35">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd report share</code> shares a report and gives you a link.</li>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd view eval</code> runs JavaScript in a browser view.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  The host RPC server listens on 127.0.0.1 only, so other machines on the network cannot reach it.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  <code>cmd fleet cancel</code> and the <code>commander_fleet</code> MCP tool can cancel a cloud job.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.34">
+  <div class="meta">
+    <h2 class="version">v3.1.34</h2>
+    <span class="date">2026-11-26</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.34">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#f1c40f">~ improved</span>  A link that you click in a terminal opens in the browser of that pane.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  The browser&#39;s More menu has &quot;Open in Commander browser&quot; and &quot;Open in default browser&quot;. A browser window&#39;s menu also has &quot;Open in default browser&quot;.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  The approval card shows above an open browser page in the pane.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Panes catch two more kinds of approval prompts, and an agent&#39;s sent message above its input box no longer reads as a prompt.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.33">
+  <div class="meta">
+    <h2 class="version">v3.1.33</h2>
+    <span class="date">2026-11-25</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.33">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#f1c40f">~ improved</span>  A pane that waits for your approval shows a yellow card at the top of the pane, over its name bar, with Allow, Deny and Skip. The request shows on two lines, and an expand button shows all of it. The card no longer covers the terminal.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Agent panes no longer read as waiting for you while they work. An agent&#39;s input box and its &quot;Thought for&quot; rows looked like a question, which opened cards with nothing to select and held back messages sent with <code>cmd terminal send</code>.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.32">
+  <div class="meta">
+    <h2 class="version">v3.1.32</h2>
+    <span class="date">2026-11-25</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.32">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  When the local task service stops responding, Commander shows a notice with a Restart button that starts it again.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  The pane menu and other menus no longer close by themselves while a terminal prints output.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  The attention card no longer covers the prompt in the pane you work in. It shows only on the other panes.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  <code>cmd</code> no longer reports &quot;response unavailable&quot; when the task service runs older code. It restarts the service once and sends the request again, and a rejected request says that nothing was written.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.31">
+  <div class="meta">
+    <h2 class="version">v3.1.31</h2>
+    <span class="date">2026-11-22</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.31">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Settings &gt; Computers and <code>cmd computers</code> show each computer&#39;s Commander version and mark a computer that needs an update.</li>
+      <li><span style="color:#3498db">+ new</span>  The Compact view can archive projects and epics from their context menus and create an epic.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  The Compact composer has tighter spacing, reordered capture tools and a clearer Enhance review.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  After an update, Commander replaces an old copy of <code>cmd</code> in <code>~/.local/bin</code>, so the command line on every Mac matches its app.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  <code>cmd --on &lt;computer&gt; terminal create</code> opens a terminal on another computer.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  <code>cmd terminal key &lt;pane&gt;@&lt;computer&gt;</code> answers a prompt on another computer when that pane waits for input.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Opening a terminal on a slow computer no longer reports a timeout for a terminal it created.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.30">
+  <div class="meta">
+    <h2 class="version">v3.1.30</h2>
+    <span class="date">2026-11-22</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.30">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#f1c40f">~ improved</span>  The Compact task view groups tasks by project and epic instead of channels, keeps the project rail beside task details, and uses the same status filters as the board.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  The Compact header lines up with the task header, and the composer focus ring is softer.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Linked computers accept calls from a computer that was connected again while Commander was open. Before, the other computers refused it with &quot;The request signature does not verify&quot; until a restart.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Opening a task from the Compact view shows its full detail above the workspace.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.29">
+  <div class="meta">
+    <h2 class="version">v3.1.29</h2>
+    <span class="date">2026-11-22</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.29">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  The Compact task view can start a task with the same screenshot capture, attachments, dictation and Enhance tools as the task composer. A failed create keeps your draft.</li>
+      <li><span style="color:#3498db">+ new</span>  Compact status filters stay on one line, and a small settings menu shows or hides each status per pane.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  The Compact header uses the terminal back control and the Commander logo as the channels toggle, with search and Close. Detail opens over the list below 1000px.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Claude avatars use the warm orange and rounded tiles, and the Compact header no longer leaves an extra gap after the window buttons.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Settings &gt; Computers shows a computer as connected right after you approve its code. Before, Commander kept using the sign-in it loaded at start, and the panel went back to &quot;Connect this computer&quot; until a restart.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.28">
+  <div class="meta">
+    <h2 class="version">v3.1.28</h2>
+    <span class="date">2026-11-22</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.28">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Settings &gt; Computers no longer leaves a computer with only &quot;Add computer&quot; and a sign-in message. A computer that is not connected now offers &quot;Connect this computer&quot;, which shows its pairing code; you approve the code in your browser, signing in with Google if asked. &quot;Add computer&quot; appears once the computer is connected.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Settings &gt; Computers says so when it cannot load your other computers, with a way to try again, and keeps the connect controls available.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.27">
+  <div class="meta">
+    <h2 class="version">v3.1.27</h2>
+    <span class="date">2026-11-22</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.27">release ›</a>
+  </div>
+  <div class="body">
+    <p class="headline">Commander installs in one cloud workspace can now see and work with each other.</p>
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Connect your computers. Turn on &quot;Connect this computer&quot; in Settings &gt; Computers (it is off until you do) and the Commander installs in your workspace list each other, with their agents. Each computer gets a permission: see, coordinate or terminals.</li>
+      <li><span style="color:#3498db">+ new</span>  Assign a task from the task detail. The Assign action hands the task to an agent, on this computer or another one; on another computer, it creates a mirrored task in its own copy of the repository and starts the agent, and the original task follows its progress.</li>
+      <li><span style="color:#3498db">+ new</span>  Open the terminals of another computer. With the terminals permission you can attach to a running session there, or start a new one, and use it like a local pane.</li>
+      <li><span style="color:#3498db">+ new</span>  Connect a computer without a terminal. On a computer that is not signed in, Settings &gt; Computers now offers &quot;Connect this computer&quot;: it shows a pairing code, you approve it in your browser where you are signed in (choosing See, Coordinate or Terminals; Coordinate is preselected), and the computer joins with its link on. &quot;Disconnect this computer…&quot; undoes it. <code>cmd computers pair</code> and <code>cmd computers disconnect --yes</code> do the same from a shell.</li>
+      <li><span style="color:#3498db">+ new</span>  A computer that only has the See permission shows a one-line hint in Settings &gt; Computers on how to let it assign work or open terminals.</li>
+      <li><span style="color:#3498db">+ new</span>  A computer that another computer disconnected now says so and offers to connect again, in Settings &gt; Computers and <code>cmd computers</code>. <code>cmd computers</code> hides revoked computers unless you pass <code>--all</code>.</li>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd computers</code> lists linked computers (<code>cmd computers link</code> shows whether this one is connected) and <code>cmd connect &lt;pane&gt;@&lt;computer&gt;</code> opens another computer&#39;s terminal. <code>cmd task assign &lt;task&gt; --on &lt;computer&gt;</code> assigns a task, <code>cmd task prompt &lt;task&gt;</code> prints the exact &quot;Copy for agent&quot; text (<code>--write-launch-file</code> saves it and prints the path), and <code>--on &lt;computer&gt;</code> or <code>name@computer</code> runs a command or addresses an agent on another computer.</li>
+      <li><span style="color:#3498db">+ new</span>  Compact view. Pick Compact in a view menu and the window becomes one list of tasks and activity, with channels by epic, a rail that folds to icons and a composer to start a task. Back or Esc returns to your terminals as they were.</li>
+      <li><span style="color:#3498db">+ new</span>  Focus follows the mouse. The pane under the pointer takes focus and its terminal takes the keyboard, with no click. It waits while you type in an editor or a field, while a menu is open or a mouse button is down, and it never opens a compact pane.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  Task claims are leases. A claim from <code>cmd task claim</code> lasts 2 hours and each update or comment by the holder renews it; a lapsed claim returns the task to the queue, and a write from an agent that lost the claim fails with <code>claim_lost</code>.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.26">
+  <div class="meta">
+    <h2 class="version">v3.1.26</h2>
+    <span class="date">2026-11-22</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.26">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#2ecc71">✓ fixed</span>  The report viewer no longer sits under the window&#39;s traffic lights. Its header now starts below them, also in fullscreen.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.25">
+  <div class="meta">
+    <h2 class="version">v3.1.25</h2>
+    <span class="date">2026-11-21</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.25">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#f1c40f">~ improved</span>  You can now rename a tab in a browser window from the tab menu. Reset the name to show the page title again, also after a restart.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.24">
+  <div class="meta">
+    <h2 class="version">v3.1.24</h2>
+    <span class="date">2026-11-20</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.24">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Long dictations no longer fail after one minute of processing. The time limit for a transcription grows with the length of the recording, up to 15 minutes.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  When the microphone stops during a terminal dictation, Commander now tells you, and transcribes the part it captured.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.23">
+  <div class="meta">
+    <h2 class="version">v3.1.23</h2>
+    <span class="date">2026-11-20</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.23">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Send in the voice review panel now delivers text with more than one line as one paste. Before, an enhanced or edited dictation reached the terminal line by line, and a shell ran each line as a command. If the terminal cannot take the text, the panel stays open and shows an error.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.22">
+  <div class="meta">
+    <h2 class="version">v3.1.22</h2>
+    <span class="date">2026-11-17</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.22">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#2ecc71">✓ fixed</span>  The task database no longer gets damaged when agents run <code>cmd</code> beside the app. <code>cmd</code> now uses the same fixed SQLite library as the app, and refuses to write with a SQLite version that has the WAL-reset bug.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.21">
+  <div class="meta">
+    <h2 class="version">v3.1.21</h2>
+    <span class="date">2026-11-15</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.21">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  The browser in a pane tab now has tabs. Click + in its address row to open a new tab. The tabs come back after a restart.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  When you switch browser tabs, an agent&#39;s last page request no longer loads in the tab you switch to.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.20">
+  <div class="meta">
+    <h2 class="version">v3.1.20</h2>
+    <span class="date">2026-11-14</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.20">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Browser tabs come back after a restart. Side browser tabs, a pane&#39;s tab history and standalone browser windows reopen with their tabs.</li>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd guide browser</code> explains how to drive Commander&#39;s browser from a shell: every <code>cmd view</code> verb and flag, what inspect returns, the error classes and when to stop.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  <code>cmd view wait --text</code> and <code>--gone</code> now match text even when the page spaces it differently.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  A screenshot path you copy or insert into a terminal now ends with one space, for new and edited screenshots, so the next word you type stays separate.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  <code>cmd view open</code> on an existing browser tab no longer reports the previous page&#39;s title.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  A restored browser tab whose saved page redirects no longer keeps stepping through its old history.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.19">
+  <div class="meta">
+    <h2 class="version">v3.1.19</h2>
+    <span class="date">2026-11-13</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.19">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#f1c40f">~ improved</span>  The cmd icon in the header is larger and now matches the size of the Crew icon.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.18">
+  <div class="meta">
+    <h2 class="version">v3.1.18</h2>
+    <span class="date">2026-11-12</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.18">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#f1c40f">~ improved</span>  A recording no longer draws a dashed blue outline around the pane or window. The REC chip shows that a recording is live.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Copy on a saved recording now copies its path, with a space after it, so it pastes into a terminal and the next word you type stays separate. The card confirms the copy, and it shows the reason when Copy or Open fails.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.17">
+  <div class="meta">
+    <h2 class="version">v3.1.17</h2>
+    <span class="date">2026-11-11</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.17">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Record the full screen. The Record menu has a third card, Record full screen, and with several monitors you pick which one. <code>cmd record start --screen</code> and <code>cmd record displays</code> do the same from a shell. macOS asks for the Screen Recording permission the first time.</li>
+      <li><span style="color:#3498db">+ new</span>  Move a whole tab to another window: drag it off the tab strip, or use Move to New Window and Move to window in the tab menu. Its panes, layout, name and color go with it. <code>cmd terminal tab move &lt;tab&gt; --window &lt;id|new&gt;</code> does the same.</li>
+      <li><span style="color:#3498db">+ new</span>  A dragged tab lifts in the strip, then snaps off into a small window when you pull it away.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  A dragged pane turns into a ghost, and past the window edge the other panes close its gap, so you see the result before you let go.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  A pane or tab dragged out of a window opens on the display under the cursor, at the drop point.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  The pane drag card stays under the pointer.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Close Pane works on every pane. On a tab&#39;s last pane it closes the tab, the same as Cmd+W.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.16">
+  <div class="meta">
+    <h2 class="version">v3.1.16</h2>
+    <span class="date">2026-11-11</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.16">release ›</a>
+  </div>
+  <div class="body">
+    <p class="headline">A compact pane menu.</p>
+    <ul>
+      <li><span style="color:#f1c40f">~ improved</span>  The pane right-click menu is about a third shorter. Intelligence holds Whiteboard, Architecture and Wiki, with your recent boards, diagrams and wiki topics under them.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Board, Arrange and View open their own pages: Kanban and Table under Board, Layouts, Team and Move under Arrange, and font size, Open Terminal and Refresh UI under View.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Every page of the menu ends with Close Pane.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.15">
+  <div class="meta">
+    <h2 class="version">v3.1.15</h2>
+    <span class="date">2026-11-10</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.15">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Split Down splits only the pane&#39;s own column. The panes in the other columns keep their full height.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Closing the last pane of a tab closes the tab, so an empty &quot;closed&quot; placeholder never shows.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.14">
+  <div class="meta">
+    <h2 class="version">v3.1.14</h2>
+    <span class="date">2026-11-09</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.14">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#f1c40f">~ improved</span>  The app icon at the left of the tab strip is brighter and keeps one brightness with the projects sidebar open or closed.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  With no tab open, the app icon stays level with the window buttons.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.13">
+  <div class="meta">
+    <h2 class="version">v3.1.13</h2>
+    <span class="date">2026-11-09</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.13">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  A pane can compact in place to a thin rail or strip that shows its name and agent state. A click expands it, and the terminal keeps running. Use the Compact icon, the pane menu, or <code>cmd terminal compact</code> and <code>cmd terminal expand</code>.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  Closing a pane, adding a pane and opening the file panel drop into place with a short motion.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Expanding a compact pane or using Go to pane puts the keyboard in that terminal.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Resizing a pane next to a compact pane follows the mouse.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.12">
+  <div class="meta">
+    <h2 class="version">v3.1.12</h2>
+    <span class="date">2026-11-09</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.12">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#f1c40f">~ improved</span>  In a split, the active terminal shows its name on a yellow tag.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Closing a pane rearranges the other panes at once and leaves no empty cell.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  A right-click submenu such as Notas or Whiteboard shows only its own items, with a Back row to the full menu.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.11">
+  <div class="meta">
+    <h2 class="version">v3.1.11</h2>
+    <span class="date">2026-11-08</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.11">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Type <code>/cmd</code> in a blank terminal to open a sheet of your own commands, then press Return to run one. The hammer button edits the list as JSON, with shell lines or Markdown files.</li>
+      <li><span style="color:#3498db">+ new</span>  Teams can have custom roles, which launch in a right column.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  Settings has a rebuilt rail. Teams opens in a JSON editor with its own font size.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  MCP settings read better at narrow widths.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  <code>cmd zelda install</code> accepts a <code>.smc</code> file with a copier header.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.9">
+  <div class="meta">
+    <h2 class="version">v3.1.9</h2>
+    <span class="date">2026-11-08</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.9">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Settings has a Third Party section, with a place for GitHub and a place for Linear.</li>
+      <li><span style="color:#3498db">+ new</span>  The right-click menu lists your existing wikis and architecture diagrams, and starts a new one from the same place.</li>
+      <li><span style="color:#3498db">+ new</span>  Ops agents can control window tabs.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  Wiki sits in the right-click menu next to Notas, Whiteboard and Architecture, and no setting turns it off.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  <code>cmd search</code> returns wiki notes in its <code>memory</code> results. There is no separate <code>wiki</code> kind.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Menus and surfaces have a flatter look.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  The Capabilities section is gone from Settings, and Linear and GitHub no longer open as pane tabs. GitHub cards on the board and Linear links work as before.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  The agent launcher no longer lists the built-in sim agent.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  A closed task&#39;s note and Add to wiki go to the wiki of the task&#39;s own project.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  A pane in a worktree or a subfolder uses its project&#39;s wiki, the same one <code>cmd memory</code> uses.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Opening the Wiki list no longer creates a <code>.commander</code> folder in the project.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Window tabs keep their color when they are not active.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.8">
+  <div class="meta">
+    <h2 class="version">v3.1.8</h2>
+    <span class="date">2026-11-08</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.8">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  After a restart, every terminal window reopens at its own position with its own panes.</li>
+      <li><span style="color:#3498db">+ new</span>  The file panel has a back button that goes up one folder.</li>
+      <li><span style="color:#3498db">+ new</span>  An agent&#39;s views open in its own pane by default, and <code>commander_layout</code> and <code>cmd terminal layout</code> name the agent&#39;s own pane.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  In a narrow pane, New worktree opens a form and the worktree rows stack with their actions visible.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  The terminal clears before the file panel&#39;s cd here or a Worktrees button moves it to a folder.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Window tabs with no custom name are called Console. A tab you rename keeps its name.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  The window header no longer has back and forward arrows, and the Alt+Left and Alt+Right shortcuts are gone with them.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Split layouts come back after a restart, and each pane no longer becomes its own tab.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  A context menu that reaches over a browser view is no longer cut off.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.7">
+  <div class="meta">
+    <h2 class="version">v3.1.7</h2>
+    <span class="date">2026-11-07</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.7">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Share a ticket: <code>cmd task share &lt;id&gt;</code> and the Copy share link row in the ticket rail give a public link that works for 2 hours.</li>
+      <li><span style="color:#3498db">+ new</span>  Architecture diagrams: pick the agent and the model that write a diagram, including local CLI agents in read-only print mode.</li>
+      <li><span style="color:#3498db">+ new</span>  Window tabs get fun default names, and <code>cmd terminal label --tab</code> renames a tab.</li>
+      <li><span style="color:#3498db">+ new</span>  The Display popover is a drill-in list: each row opens its page in place.</li>
+      <li><span style="color:#3498db">+ new</span>  The terminal right-click menu has Agents and a Create card, and Kanban and Table are one switch.</li>
+      <li><span style="color:#3498db">+ new</span>  The Wiki tab reads like the file view: the wiki folder tree, formatted Markdown, and Code mode to edit a doc. A saved edit is pinned, so automatic runs keep your text.</li>
+      <li><span style="color:#3498db">+ new</span>  Initialize wiki sets up a wiki for a new project from its code, its docs and its agent-memory lessons. The Generate menu updates the codebase docs and compiles new sources, and the tab can do both by itself when you open it.</li>
+      <li><span style="color:#3498db">+ new</span>  Wiki, Linear and GitHub are tabs in a pane. Turn each one on or off in Settings &gt; Capabilities.</li>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd wiki init [--root DIR] [--dry-run]</code> sets up a wiki from the shell.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  <code>cmd task</code> commands start 10 to 12 percent faster.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  While a ticket is open, the back control returns to the board.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  The pane tools, the board controls and the name pill have even spacing.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Strip keys over the shell cursor take the click again.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  The selects in the Architecture dialog match the height of the text field, and their text no longer clips.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  With GitHub turned off, a sync no longer adds sample issues to the board.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  A wiki compile with no model set up now says so, and does not finish with an empty result.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  The Todo, Pacifico and Factory panels are gone.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.6">
+  <div class="meta">
+    <h2 class="version">v3.1.6</h2>
+    <span class="date">2026-11-06</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.6">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  A standalone browser window. <code>cmd view open --window &lt;url&gt; --owner &lt;pane&gt;</code> opens it, and agents drive it with the same <code>cmd view</code> verbs as a pane browser. It opens without taking focus; <code>--focus</code> brings it to the front. Its target lists with placement <code>window</code>.</li>
+      <li><span style="color:#3498db">+ new</span>  The browser toolbar reads like Chrome: back, forward, reload and home at the left, the address in the middle, then all bookmarks, open in browser window, settings and More.</li>
+      <li><span style="color:#3498db">+ new</span>  The browser window&#39;s owner pill shows the owner pane&#39;s name and color, as its own pane pill shows them, and follows a rename.</li>
+      <li><span style="color:#3498db">+ new</span>  The browser window has a terminal in a right rail (the title bar&#39;s terminal button, or <code>--terminal</code>). It is one glass pane card, aligned with the page card. With no <code>--owner</code>, questions go to that terminal. A question reaches the owner only while it runs an agent.</li>
+      <li><span style="color:#3498db">+ new</span>  &quot;Open in browser window&quot; in a pane browser (the pop-out button and the More menu) moves the page into a browser window owned by that pane.</li>
+      <li><span style="color:#3498db">+ new</span>  Point and ask in the browser window: press the crosshair or <code>⌘E</code>, click an element, type a question and send it. The owner pane gets one line with the view id, the snapshot id and the element ref; the agent reads the page with <code>cmd view inspect</code>.</li>
+      <li><span style="color:#3498db">+ new</span>  The CLI knows browser windows and their rail: <code>cmd window list</code> and <code>cmd terminal layout</code> list each browser window with its tabs, owner and rail; <code>cmd terminal list</code> and <code>cmd peers</code> mark a rail pane <code>[browser rail · window N]</code>; in a rail, <code>cmd whoami</code> and the agent prompt name the window, the front tab and the geometry, and <code>cmd view</code> verbs without an id act on the window&#39;s front tab.</li>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd window fullscreen &lt;id&gt; [on|off]</code> enters or leaves native fullscreen.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  An open menu over a pane browser no longer hides the page: the page stays visible behind and around the menu.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  In native fullscreen, the title bar drops the gap left for the traffic lights, so the cmd icon and the arrows sit at the left edge.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.5">
+  <div class="meta">
+    <h2 class="version">v3.1.5</h2>
+    <span class="date">2026-11-05</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.5">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#2ecc71">✓ fixed</span>  The agent overlay in a pane browser keeps its styles on sites with a strict Content Security Policy. Before, its marks and card showed as black plain text.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.4">
+  <div class="meta">
+    <h2 class="version">v3.1.4</h2>
+    <span class="date">2026-11-05</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.4">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Drag a file or folder in the file panel to move it. Drop it on a folder, or on empty space to move it to the root. Open tabs follow the move.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  New File and New Folder in the file panel&#39;s right-click menu are now normal rows.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.1.1">
+  <div class="meta">
+    <h2 class="version">v3.1.1</h2>
+    <span class="date">2026-11-03</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.1">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  An open task in a pane now has one header row: the task number, its tabs, the pager, Approve, the More menu and the pane name. Click the task number to go back to the board. In a narrow pane the row wraps, so no control gets cut.</li>
+      <li><span style="color:#3498db">+ new</span>  Tasks can hold images: a filmstrip, an Images tab with pins and thumbnails in comments. <code>cmd task image</code> and <code>commander_task_image</code> do the same from an agent.</li>
+      <li><span style="color:#3498db">+ new</span>  The Diff tab names both ends and lists the commits, and a new diff review pane takes comments. <code>cmd task diff</code> and <code>cmd task review-pack</code> do the same from a shell.</li>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd search</code> searches code, wiki, memory, tasks and notes, and <code>cmd resolve</code> finds an exact handle across projects.</li>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd on</code> runs one action when a pane changes state. A trigger fires once by default, and it never types into a prompt.</li>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd dev-instance up|down|env|list</code> runs isolated dev copies of Commander beside the installed app.</li>
+      <li><span style="color:#3498db">+ new</span>  Pane tabs drag to reorder, and the tab menu can close other tabs and tabs to the left. <code>cmd view move</code> does the same from a shell.</li>
+      <li><span style="color:#3498db">+ new</span>  Worktrees open as a pane tab.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  The logo and the word <code>tasks</code> left the pane strip. The back control and the board tools stay.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  The narrow file overlay stays usable: Escape closes it, and the keyboard returns to the view in front. The first key after you pick a file reaches the editor.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  A pane moved to another window changes hands only when the target confirms it. A failed move keeps the pane and its unsaved edits.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  A restart resumes each pane&#39;s own session.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  A whisper model download installs only after verification, so a failed download leaves no broken model.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  A second launch of Commander focuses the terminal and not the board.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  The first click in an unfocused pane now reaches the strip control under it.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  <code>cmd view open note --new</code> and <code>cmd view open whiteboard --new</code> now name the new item in the error when the open fails, so a retry reopens it and makes no duplicate.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.0.27">
+  <div class="meta">
+    <h2 class="version">v3.0.27</h2>
+    <span class="date">2026-11-02</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.0.27">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  A game tab can start an agent: click the holder label in its footer to open the Agents menu. The agent starts in that pane&#39;s terminal with its instructions.</li>
+      <li><span style="color:#3498db">+ new</span>  A game tab has a side panel over the game for progress, a journal, chat with the agent and the agent&#39;s notes. Drag its edge to widen it.</li>
+      <li><span style="color:#3498db">+ new</span>  A game tab has sound with a volume control in the pane strip, and it starts muted. It accepts a game controller while you hold control, and a section under the game shows the controls and can be hidden.</li>
+      <li><span style="color:#3498db">+ new</span>  More than one game tab can run at once, and a new game starts from the beginning.</li>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd</code> can check and copy game files you already have into your game folder. Commander ships no game files.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  A game tab runs in real time while an agent plays, and it holds its speed in a hidden window. Agents send timed plans, and the game does not wait for them.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  The file tree, browser and Record buttons in a pane header sit closer together.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.0.26">
+  <div class="meta">
+    <h2 class="version">v3.0.26</h2>
+    <span class="date">2026-11-02</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.0.26">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Settings &gt; General has a Game folder row: a path, a Browse button and a found or missing status. It applies at once, with no restart.</li>
+      <li><span style="color:#3498db">+ new</span>  Default pane names are sillier: <code>angry-cheesecake</code>, <code>furious-muffin</code>, <code>ninja-muffin</code>, <code>teriyaki-sofa</code>. Panes without a label get a new name after the update.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  The board&#39;s strip controls are one clean pill that matches the pane&#39;s own: search, display options, collapse, and a view menu for Kanban and Table. The board&#39;s icon tab shows only while another tab is in front, and you close the board from its right-click menu, also over an open task.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  The board&#39;s main view is called Kanban everywhere: the view menu, the Display options and the status presets.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.0.25">
+  <div class="meta">
+    <h2 class="version">v3.0.25</h2>
+    <span class="date">2026-11-02</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.0.25">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  A pane can hold a game tab that agents play one press at a time, through MCP tools or <code>cmd</code>. Any key takes control from the agent. Commander ships no game files; the tab appears only when you supply them.</li>
+    </ul>
+  </div>
+</section>
+<section class="release" id="v3.0.24">
+  <div class="meta">
+    <h2 class="version">v3.0.24</h2>
+    <span class="date">2026-11-02</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.0.24">release ›</a>
+  </div>
+  <div class="body">
+    <p class="headline">See what changed in every release.</p>
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  What&#39;s New: after an update, Commander shows what changed one time. Open it again from Settings &gt; General.</li>
+      <li><span style="color:#3498db">+ new</span>  A public changelog page lists every release.</li>
+      <li><span style="color:#3498db">+ new</span>  Each GitHub release now has release notes with the changes of that version.</li>
+      <li><span style="color:#3498db">+ new</span>  An approval request from an agent appears as a card stack in the bottom-right corner, newest in front, with Approve, Decline and Details. The full request text is always shown.</li>
+      <li><span style="color:#3498db">+ new</span>  The board&#39;s task flow header shows one ledger band: the mission on the left, the working tasks on the right, three at a time, rotating through all of them.</li>
+      <li><span style="color:#3498db">+ new</span>  With the board tab in front, the board controls sit on the left beside the title: Board | Table, filter, display, collapse, close. The pane tools stay on the right.</li>
+      <li><span style="color:#3498db">+ new</span>  Agent toolkit for <code>cmd</code> and MCP: <code>cmd handoff send|status|receipt</code>, <code>cmd attention list|wait|dismiss</code>, <code>cmd team status|wait|stop</code> and <code>cmd terminal send --team</code>, <code>cmd note cards read --since</code> and <code>cmd note wait</code>, <code>cmd view logs</code> and <code>cmd view assert --no-console-errors</code>, <code>cmd task evidence</code>, <code>cmd task watch</code>, <code>cmd claim</code>, <code>cmd peers digest</code>, an ops role in <code>cmd terminal arrange --ops</code> and in teams, and signed consent actors on approvals.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Menus and their submenus stay inside the window, also in a compact window. A tall menu scrolls.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  A browser in one pane stays visible when a task card opens in another pane.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  An agent&#39;s view open no longer takes over your active tab, pane or focus. A background tab shows a dot; <code>cmd view open --focus</code> brings it forward.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  A collapsed ops strip no longer leaves empty space under the lead pane.</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.0.23">
   <div class="meta">
-    <h2 class="version newest">v3.0.23</h2>
+    <h2 class="version">v3.0.23</h2>
     <span class="date">2026-11-01</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.0.23">release ›</a>
   </div>
