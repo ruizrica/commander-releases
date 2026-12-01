@@ -50,11 +50,41 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.1.49</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.1.50</span></span>
 </header>
+<section class="release" id="v3.1.50">
+  <div class="meta">
+    <h2 class="version newest">v3.1.50</h2>
+    <span class="date">2026-12-01</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.50">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  A new tab keeps its folder name until the agent in it understands its first task, then takes a one- or two-word title. Install the Claude Code hook from Settings › General or with <code>cmd hook install tab-title</code>.</li>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd terminal label --tab --auto</code> names a one-pane tab that has no name yet, and <code>--color auto</code> picks the color the other tabs in that window use least.</li>
+      <li><span style="color:#3498db">+ new</span>  Close a window tab from the CLI with <code>cmd terminal tab close</code>, also on another computer with <code>--on</code>. <code>--left</code> and <code>--others</code> close the tabs to its left or every other tab.</li>
+      <li><span style="color:#3498db">+ new</span>  The tab menu has Close tabs to the left and Close other tabs.</li>
+      <li><span style="color:#3498db">+ new</span>  Browser settings and bookmarks open in a resizable side panel next to the page.</li>
+      <li><span style="color:#3498db">+ new</span>  Settings has new Cloud and Plugins sections. The Commander Cloud token is in Cloud and the game folder is in Plugins.</li>
+      <li><span style="color:#3498db">+ new</span>  Self-reported computer capability tags (<code>macos</code>, <code>storage-ssd</code>, <code>xcode</code>, <code>ios-sim</code>, <code>android-emu</code>, plus <code>computers.capabilities</code> setting) with <code>cmd task assign --requires &lt;cap&gt;</code> automatic peer routing and <code>cmd computers</code> / Settings › Computers capability display.</li>
+      <li><span style="color:#3498db">+ new</span>  Serialized execution lanes (<code>--lane</code>), priority ordering (<code>--priority 0-100</code>), optional Ed25519 command signatures (<code>computers.requireSignedCommands</code>), and automatic macOS <code>caffeinate</code> power assertions during active remote command execution.</li>
+      <li><span style="color:#3498db">+ new</span>  Local inbound peer permission caps (<code>computers.inboundMaxPermission</code> / <code>computers.inboundOverrides</code>) and non-blocking JSONL peer audit logging (<code>~/.commander/peer-audit.jsonl</code>).</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  The active window tab is easier to see. Inactive tabs are flat, a colored tab shows a small swatch, and the close button shows on hover.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  When there are more tabs than fit, arrows appear at the clipped edge.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Find in page is a floating bar over the page. The page no longer moves when you search.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  The browser toolbar has one menu, with the fullscreen button next to it. The globe button in the pane header turns blue while the browser is open.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  The project switcher at the bottom of the tasks rail is flush, like the settings button.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Remote CLI routing (<code>--on</code> and <code>&lt;pane&gt;@&lt;computer&gt;</code>) now fails closed with explicit timeouts (<code>peer_timeout</code> / <code>host_timeout</code>), supports closing remote/unplaced fleet panes, and exposes unplaced fleet sessions in <code>cmd peers --from</code> and <code>rankPanes</code>.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Hardened Cloud API device pairing flow with atomic single-use token consumption, expired code cleanup, IP rate limiting on <code>/api/v1/device/start</code>, and immediate host cache invalidation on <code>machines</code>/<code>presence</code> hints.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Browser settings and bookmarks no longer hide the web page.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  <code>commander_tab_close</code> no longer closes the first tab in every window. A close by tab id that more than one window has now asks for the window.</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.1.49">
   <div class="meta">
-    <h2 class="version newest">v3.1.49</h2>
+    <h2 class="version">v3.1.49</h2>
     <span class="date">2026-11-30</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.49">release ›</a>
   </div>
