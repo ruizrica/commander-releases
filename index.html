@@ -50,11 +50,31 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.1.59</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.1.60</span></span>
 </header>
+<section class="release" id="v3.1.60">
+  <div class="meta">
+    <h2 class="version newest">v3.1.60</h2>
+    <span class="date">2026-12-05</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.60">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Added Commander UI-controlled browser DevTools (toggled by the toolbox icon beside the viewport picker in the browser command bar) with a <code>30px</code> live telemetry footer (<code>Clear Cache</code>, <code>Hard Reset</code>, error/warning/request counters, element targeting shortcut, dock toggle, collapse, and close) and a resizable Bottom or Right drawer (<code>Console</code> + JS eval REPL, <code>Network</code>, <code>Elements</code>, <code>Storage</code>, and a <code>Native</code> WebKit Inspector escape hatch).</li>
+      <li><span style="color:#3498db">+ new</span>  Added a Network payload inspector with an interactive collapsible JSON tree (<code>Tree</code>/<code>Raw</code> view, expand/collapse all, key/value search, <code>Copy</code> for payloads and individual nodes), drag-to-terminal handles across DevTools items, and a large modal inspector (<code>Response</code>, <code>Request</code>, <code>Split</code>, and <code>Headers</code> views with request stepping) when clicking any request row or <code>Expand</code>.</li>
+      <li><span style="color:#3498db">+ new</span>  Added browser address bar autocomplete recalling persisted visited websites and bookmarks with keyboard navigation (<code>↑↓</code>, <code>Tab</code>, <code>Enter</code>, <code>Esc</code>).</li>
+      <li><span style="color:#3498db">+ new</span>  Added full agent parity for browser DevTools across CLI (<code>cmd view network</code>, <code>elements</code>, <code>storage</code>, <code>reset</code>, <code>devtools</code>) and MCP/Pi tools (<code>commander_view_network</code>, <code>commander_view_elements</code>, <code>commander_view_storage</code>, <code>commander_view_reset</code>, <code>commander_view_devtools</code>), plus responsive viewport resizing guidance in the bundled <code>commander-browser</code> skill.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  Redesigned the browser header into a two-tier layout aligned with Commander&#39;s terminal shell (<code>43px</code> transparent Row 1 with matching traffic lights and <code>cmd</code> mark, padded <code>38px</code> tabs and bookmarks ribbon inside the rounded shell card, preserving the <code>&lt; Terminal</code> back button in the console pane).</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Extended element targeting (<code>Target</code> / <code>⌘E</code>) to work from the DevTools footer and drawer header, logging rich element details into the Console and binding <code>$0</code> in the REPL while keeping Point-and-Ask intact.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Increased DevTools console and drawer font sizes by <code>+2px</code> for clearer readability.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Eliminated the white flash when opening or loading new browser pages by setting the native webview under-page background and document-start preload surface to pure black.</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.1.59">
   <div class="meta">
-    <h2 class="version newest">v3.1.59</h2>
+    <h2 class="version">v3.1.59</h2>
     <span class="date">2026-12-05</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.59">release ›</a>
   </div>
