@@ -50,11 +50,28 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.1.58</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.1.59</span></span>
 </header>
+<section class="release" id="v3.1.59">
+  <div class="meta">
+    <h2 class="version newest">v3.1.59</h2>
+    <span class="date">2026-12-05</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.59">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Added an opaque dark-gray terminal resize veil with a centered live <code>cols × rows</code> pill during window and split-divider resizing, settling cleanly and fading back to the terminal without jumbled intermediate wraps.</li>
+      <li><span style="color:#3498db">+ new</span>  Added collapsible responsive screen-size controls (<code>Mobile</code>, <code>Tablet</code>, <code>Desktop</code>, rotate orientation, custom <code>W × H</code> entry, and close-to-desktop) beside the address bar in the dedicated browser window, centering the resizable body card with live top-left dimensions while keeping the outer window size fixed.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  Agent <code>cmd window resize</code> / <code>windows.setFrame</code> commands on a dedicated browser window now resize the centered body viewport inside the window without changing the native OS window size.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Opening URLs or breaking out to a Commander browser now reuses matching open tabs in an existing dedicated browser window without reloading and opens additional URLs as tabs in that window instead of spawning duplicate windows.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Fixed cross-Mac mailbox and peer routing, remote parity, presence reporting, and help output for multi-computer coordination.</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.1.58">
   <div class="meta">
-    <h2 class="version newest">v3.1.58</h2>
+    <h2 class="version">v3.1.58</h2>
     <span class="date">2026-12-04</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.58">release ›</a>
   </div>
