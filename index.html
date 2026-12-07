@@ -50,11 +50,31 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.1.63</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.1.64</span></span>
 </header>
+<section class="release" id="v3.1.64">
+  <div class="meta">
+    <h2 class="version newest">v3.1.64</h2>
+    <span class="date">2026-12-06</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.64">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Embedded browser OAuth popups now open in a dedicated floating Sign In window with a read-only origin and TLS indicator, preserving <code>window.opener</code> and closing automatically when sign-in completes (including Google sign-in without user-agent rejection).</li>
+      <li><span style="color:#3498db">+ new</span>  Added a native TLS certificate warning page for untrusted HTTPS certificates, an omnibox site-security and permissions popover, punycode display for suspicious internationalized domains, and confirmation prompts before opening external apps (<code>mailto:</code>, <code>slack://</code>, <code>zoommtg:</code>, <code>tel:</code>, <code>facetime:</code>).</li>
+      <li><span style="color:#3498db">+ new</span>  Added <code>cmd view approve &lt;origin&gt;</code> (with <code>--list</code>, <code>--revoke</code>, and <code>--clear</code>) to explicitly approve non-localhost origins for agent browser inspection and script evaluation.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  Downloads in the embedded browser now prompt with a native Save sheet, sanitize filenames, and apply macOS quarantine metadata instead of saving silently to <code>~/Downloads</code>.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Links with <code>target=&quot;_blank&quot;</code> now open in a new browser tab instead of replacing the current page.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Unified browser address-bar history into a single local store (<code>~/.commander/browser-history.json</code>) that strips OAuth tokens and secrets, retiring the legacy <code>settings.json</code> copy.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  JavaScript <code>alert</code>, <code>confirm</code>, and <code>prompt</code> dialogs now display as non-blocking sheets naming the requesting origin, and browser renderer crashes recover automatically.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Hardened embedded browser isolation, WebSocket authentication, content security policy, and remote-origin gating for agent inspection actions (<code>eval</code>, <code>storage</code>, <code>elements</code>, <code>reset</code>, and network payloads).</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.1.63">
   <div class="meta">
-    <h2 class="version newest">v3.1.63</h2>
+    <h2 class="version">v3.1.63</h2>
     <span class="date">2026-12-06</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.63">release ›</a>
   </div>
