@@ -50,11 +50,28 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.1.67</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.1.68</span></span>
 </header>
+<section class="release" id="v3.1.68">
+  <div class="meta">
+    <h2 class="version newest">v3.1.68</h2>
+    <span class="date">2026-12-10</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.68">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Agents now reuse idle panes. <code>cmd terminal open</code> and <code>commander_pane_open</code> type the command into the first idle shell in an open terminal window, in reading order, before they open a new pane or tab. A pane where a CLI exited counts as idle again.</li>
+      <li><span style="color:#3498db">+ new</span>  Closing a console tab or a terminal pane now asks first. The tab close button, the Close menu rows, Close Pane and Cmd+W open one confirmation. Closes from <code>cmd</code> and MCP do not ask.</li>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd fleet start --mcp &lt;servers&gt;</code> gives a Fleet job the named MCP servers.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  <code>cmd terminal layout</code> names the idle shell that takes the next command, so the readout matches where the command goes.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Commander Cloud API calls to other services now time out and release their connections when they fail.</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.1.67">
   <div class="meta">
-    <h2 class="version newest">v3.1.67</h2>
+    <h2 class="version">v3.1.67</h2>
     <span class="date">2026-12-07</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.67">release ›</a>
   </div>
