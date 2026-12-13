@@ -50,11 +50,26 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.2.1</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.2.2</span></span>
 </header>
+<section class="release" id="v3.2.2">
+  <div class="meta">
+    <h2 class="version newest">v3.2.2</h2>
+    <span class="date">2026-12-13</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.2.2">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Live Handoff sync no longer stalls on nested SQLite transactions after creating tickets, and automatically retries pending offline outbox operations once reconnected.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  New tasks no longer land in archived projects by default, return their real Linear-style ticket key immediately when online, and avoid duplicate local comments, evidence, or dependencies after sync.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Remote project updates from Handoff now refresh the Commander project sidebar live, remote ticket comments hydrate on demand, epic deletes and bulk project updates sync to Handoff, and <code>cmd task sync status</code> surfaces live connection state and sync errors.</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.2.1">
   <div class="meta">
-    <h2 class="version newest">v3.2.1</h2>
+    <h2 class="version">v3.2.1</h2>
     <span class="date">2026-12-13</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.2.1">release ›</a>
   </div>
