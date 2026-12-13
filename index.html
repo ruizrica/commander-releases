@@ -50,11 +50,25 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.2.2</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.2.3</span></span>
 </header>
+<section class="release" id="v3.2.3">
+  <div class="meta">
+    <h2 class="version newest">v3.2.3</h2>
+    <span class="date">2026-12-13</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.2.3">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Handoff outbox flushes now take an atomic SQLite claim lease so concurrent <code>cmd</code> CLI writes and the live <code>Commander.app</code> sync engine never double-post comments or mutations.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  <code>cmd task sync status</code> and <code>cmd doctor --sync</code> report Handoff live sync as connected immediately after initial catchup finishes instead of waiting for the first 20-second long-poll cycle.</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.2.2">
   <div class="meta">
-    <h2 class="version newest">v3.2.2</h2>
+    <h2 class="version">v3.2.2</h2>
     <span class="date">2026-12-13</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.2.2">release ›</a>
   </div>
