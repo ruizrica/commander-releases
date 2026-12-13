@@ -50,11 +50,29 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.1.73</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.2.0</span></span>
 </header>
+<section class="release" id="v3.2.0">
+  <div class="meta">
+    <h2 class="version newest">v3.2.0</h2>
+    <span class="date">2026-12-13</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.2.0">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Cloud-synced tasks, epics (<code>CMD-E1</code>), and Linear-style ticket keys (<code>CMD-142</code>) backed by Handoff, keeping work in sync in real time across Commander, the Handoff web UI, Crew, and Fleet.</li>
+      <li><span style="color:#3498db">+ new</span>  Local SQLite WAL cache and offline outbox (<code>handoff-cache.sqlite</code>) so tasks stay fast offline and sync automatically when online without changing the desktop UI (<code>CMD_BACKEND=local</code> fallback available).</li>
+      <li><span style="color:#3498db">+ new</span>  New <code>cmd task sync</code>, <code>cmd task migrate-handoff</code>, and <code>cmd doctor --sync</code> commands to inspect sync state, flush pending changes, and import legacy local tasks into Handoff.</li>
+      <li><span style="color:#3498db">+ new</span>  Commander has a Windows installer with the Commander icon. It bundles the <code>cmdr</code> CLI, the MCP server, Node, voice and diarization, and updates itself like the Mac app.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  Per-turn agent hooks no longer create noise tickets for ad-hoc prompts when connected to Handoff, while preserving heartbeats on assigned tickets.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Retired the legacy <code>apps/mobile</code> client in favor of Handoff&#39;s web UI.</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.1.73">
   <div class="meta">
-    <h2 class="version newest">v3.1.73</h2>
+    <h2 class="version">v3.1.73</h2>
     <span class="date">2026-12-12</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.1.73">release ›</a>
   </div>
