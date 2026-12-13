@@ -50,11 +50,25 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.2.4</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.2.5</span></span>
 </header>
+<section class="release" id="v3.2.5">
+  <div class="meta">
+    <h2 class="version newest">v3.2.5</h2>
+    <span class="date">2026-12-13</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.2.5">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  Send and pull files, directories, and macOS <code>.app</code> bundles across connected computers with <code>cmd transfer</code> (<code>send</code>, <code>pull</code>, <code>inbox</code>, <code>receive</code>, <code>status</code>, <code>wait</code>, <code>list</code>, <code>cancel</code>) and the <code>commander_transfer</code> MCP/Pi tool — backed by ephemeral Cloudflare R2 staging with end-to-end encryption (<code>X25519</code> + chunked <code>AES-256-GCM</code>) and automatic cleanup.</li>
+      <li><span style="color:#3498db">+ new</span>  Distribute artifacts to up to 16 computers in parallel with a single encrypted upload (<code>--to mac-mini-dev,macbook-air-1</code>), optionally notify target agent panes on arrival (<code>--notify</code>), preserve macOS <code>.app</code> code signatures with <code>ditto</code>, and resume interrupted downloads automatically.</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.2.4">
   <div class="meta">
-    <h2 class="version newest">v3.2.4</h2>
+    <h2 class="version">v3.2.4</h2>
     <span class="date">2026-12-13</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.2.4">release ›</a>
   </div>
