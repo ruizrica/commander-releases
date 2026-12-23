@@ -50,11 +50,36 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.2.14</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.2.15</span></span>
 </header>
+<section class="release" id="v3.2.15">
+  <div class="meta">
+    <h2 class="version newest">v3.2.15</h2>
+    <span class="date">2026-12-23</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.2.15">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd task sync</code> can list the changes that did not sync, and then retry or discard them.</li>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd fleet start</code> accepts a plan ID, acceptance criteria, evidence settings and a deadline.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  <code>cmd fleet start --task</code> finds the GitHub repository from the folder of the task.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  <code>cmd fleet</code> can connect directly to Fleet when the app is closed or its Fleet sign-in does not work.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Tasks show their Fleet or Specbook run, its pull request and its review rating.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  <code>cmd task show</code> shows the full text of each comment.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  <code>cmd doctor</code> no longer reports a problem when the only findings are idle tasks.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  A remote change to a task is no longer lost when that task has local changes that wait to sync.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  A temporary server error during a task sync now causes a retry.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  State writes that occur at the same time no longer undo each other.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  File transfers refuse more types of unsafe archives and file names.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  A computer refuses a signed command that is expired or sent a second time.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  A Fleet takeover refuses unsafe job IDs and branch names.</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.2.14">
   <div class="meta">
-    <h2 class="version newest">v3.2.14</h2>
+    <h2 class="version">v3.2.14</h2>
     <span class="date">2026-12-22</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.2.14">release ›</a>
   </div>
