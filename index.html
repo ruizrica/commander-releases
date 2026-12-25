@@ -50,11 +50,36 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.2.15</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.2.16</span></span>
 </header>
+<section class="release" id="v3.2.16">
+  <div class="meta">
+    <h2 class="version newest">v3.2.16</h2>
+    <span class="date">2026-12-25</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.2.16">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd exec &lt;computer&gt; &lt;command...&gt;</code> runs a one-shot shell command on another linked computer without opening a UI tab, returning clean output and its exit code.</li>
+      <li><span style="color:#3498db">+ new</span>  <code>cmd secret</code> syncs Keychain secrets across linked computers with end-to-end encryption (<code>pull</code>, <code>send</code>, <code>set</code>, <code>has</code>, <code>diff</code>, <code>policy</code>), keeping secret values out of cloud storage and command arguments.</li>
+      <li><span style="color:#3498db">+ new</span>  Settings &gt; MCP now includes a copyable config block for the remote Commander Platform HTTP MCP server.</li>
+      <li class="gap"><span style="color:#f1c40f">~ improved</span>  Task sync now refreshes from a full snapshot when the local cache is uninitialized, came from another server, or is older than 30 minutes, preventing drift from missed or skipped events.</li>
+      <li><span style="color:#f1c40f">~ improved</span>  Automatic ticket parsing no longer mistakes <code>cmd-</code> tool or repo names (such as <code>cmd-agent</code>) for task IDs, and now handles <code>(cmd &lt;number&gt;)</code> references and Fleet job end events cleanly.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  AI replies from Fleet and Specbook show their brand logo, the same way Commander replies do.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Task sync no longer stalls on a non-numeric <code>head_seq</code>, keeps retrying after a temporary <code>401</code>, stops rejected queued edits from pinning a ticket to stale local state, and fails <code>cmd task migrate</code> when the server omits import counts.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  A task card no longer crashes when a linked machine entry is missing its ID.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Architecture tabs and whiteboard custom cards now run repository and agent HTML with scripts disabled (<code>sandbox=&quot;&quot;</code>) so embedded HTML cannot call the host bridge.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Device pairing links can lower the preselected permission but can never preselect <code>terminals</code>, and the legacy cloud API no longer grants arbitrary requested scopes.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  A <code>deny</code> outbound secrets policy now also blocks secret sends started from the app UI.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Text-only AI turns (memory digest, memory ask, prompt refine and distill, and task decomposition) now run in the read-only sandbox instead of full access.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  The Vite dev RPC endpoints (<code>/__rpc</code> and <code>/__rpc/stream</code>) now reject cross-site requests by verifying a loopback <code>Host</code>, matching <code>Origin</code> host and scheme, and a JSON content type.</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.2.15">
   <div class="meta">
-    <h2 class="version newest">v3.2.15</h2>
+    <h2 class="version">v3.2.15</h2>
     <span class="date">2026-12-23</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.2.15">release ›</a>
   </div>
