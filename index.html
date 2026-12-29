@@ -50,11 +50,27 @@ footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:32px;padding-top:24px;bor
     <img src="commander-logo.png" alt="Commander" width="188" height="28">
     <span class="muted">changelog</span>
   </div>
-  <span class="muted">$ cmd --version <span class="ok">3.2.19</span></span>
+  <span class="muted">$ cmd --version <span class="ok">3.2.20</span></span>
 </header>
+<section class="release" id="v3.2.20">
+  <div class="meta">
+    <h2 class="version newest">v3.2.20</h2>
+    <span class="date">2026-12-28</span>
+    <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.2.20">release ›</a>
+  </div>
+  <div class="body">
+    
+    <ul>
+      <li><span style="color:#f1c40f">~ improved</span>  Add diagnostic warnings when <code>settings.agents</code> fails to load or when the terminal delivery queue holds an item for a non-empty draft or non-agent target, plus structured failure and spawn/close loop logs in <code>cmd-agent</code>.</li>
+      <li class="gap"><span style="color:#2ecc71">✓ fixed</span>  Recognize <code>fx</code> as a first-class CLI agent and read its column-0 left-rail composer accurately so empty <code>fx</code> panes no longer appear to have a <code>┃</code> draft that blocks <code>cmd terminal send</code> and causes repeated open/close loops.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Use agent draft detection for custom roster agents in <code>settings.json</code>, warm the roster matcher at startup, and detect <code>fx</code> interrupt hints (<code>esc esc to interrupt</code>) as working.</li>
+      <li><span style="color:#2ecc71">✓ fixed</span>  Prevent terminal, RPC, and WebGL memory growth during long sessions.</li>
+    </ul>
+  </div>
+</section>
 <section class="release" id="v3.2.19">
   <div class="meta">
-    <h2 class="version newest">v3.2.19</h2>
+    <h2 class="version">v3.2.19</h2>
     <span class="date">2026-12-27</span>
     <a class="release-link" href="https://github.com/ruizrica/commander-releases/releases/tag/v3.2.19">release ›</a>
   </div>
